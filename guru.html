@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Basics</title>
+  </head>
+  <body>
+    <h1 id="title">Users</h1>
+    <button id="load">Load Users</button>
+    <ul id="list"></ul>
+
+    <script>
+      const btn = document.getElementById("load");
+      const list = document.getElementById("list");
+
+      btn.addEventListener("click", async () => {
+        const res = await fetch("https://jsonplaceholder.typicode.com/users");
+        const users = await res.json();
+        list.innerHTML = "";
+        users.forEach(u => {
+          const li = document.createElement("li");
+          li.textContent = u.name;
+          list.appendChild(li);
+        });
+      });
+    </script>
+  </body>
+</html>
